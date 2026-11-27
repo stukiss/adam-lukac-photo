@@ -22,8 +22,22 @@ const { t } = useI18n()
   background: var(--color-bg-photo-placeholder);
 }
 .placeholder__mono {
-  display: grid; place-items: center; width: 72px; height: 72px;
-  border: 1px solid var(--color-border-strong); color: var(--color-text-brand);
-  font-weight: 500; letter-spacing: .1em; font-size: 20px;
+  /* Monogram: strana S, písmo 0,4·S, rám 0,034·S (= 0,085 písma), Jost Regular, rám dovnútra. */
+  --mono: 72px;
+  --mono-font: calc(var(--mono) * 0.4);
+  --mono-tracking: 0.08em;
+  box-sizing: border-box;
+  display: grid; place-items: center; width: var(--mono); height: var(--mono);
+  border: calc(var(--mono) * 0.034) solid var(--color-border-strong); color: var(--color-text-brand);
+  font-weight: 400; font-size: var(--mono-font); line-height: 1; letter-spacing: var(--mono-tracking);
+  /* Posun o koncový letter-spacing, aby medzera za „L“ nerozhadzovala vodorovný stred. */
+  padding-left: var(--mono-tracking);
+  /* Optické centrovanie na výšku verzálok (cap height) – stred medzi účiarím a vrcholom verzálok. */
+  text-box: trim-both cap alphabetic;
+}
+/* Bez podpory text-box: Jost má ascent 1,07 em, descent 0,375 em, cap 0,7 em. Pri line-height 1 je účiarie 0,8475 em
+   od vrchu riadku, stred verzálok 0,4975 em → posun o 0,0025 em nadol. */
+@supports not (text-box: trim-both cap alphabetic) {
+  .placeholder__mono { padding-top: 0.005em; }
 }
 </style>
