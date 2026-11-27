@@ -26,7 +26,8 @@ Komunikuj s Adamom **po slovensky**. Commit správy píš po slovensky.
 
 ## Dizajn (zdroj pravdy je Figma)
 - Figma file key **`xLML4hNeId2zgALkbrYfgF`**. Stránky „Finálny smer“, „Komponenty“ a za „=== WEB ===“ návrhy: Domov, Portfólio, Galéria (detail), O mne, Ponuka, Kontakt – desktop 1440 + mobil 390.
-- Zvolený smer: čisté rozloženie (A) + zaoblené tlačidlá a centrovaný CTA blok (B) + hlavička (C): monogram AL v rámčeku + wordmark „Adam Lukac Photo“, menu v strede s aktívnou položkou ako krémová „pilulka“, tlačidlo „Napíš mi“ vpravo.
+- Zvolený smer: čisté rozloženie (A) + zaoblené tlačidlá a centrovaný CTA blok (B). Hlavička: vľavo len textové logo „Adam Lukac Photo“, menu vpravo s aktívnou položkou ako krémová „pilulka“, bez monogramu a bez tlačidla (ani v mobilnom menu).
+- Monogram AL (favicon v `index.html`, zástupný blok v `AboutPhoto.vue`): štvorček so stranou S, Jost Regular 400, písmo 0,4·S, rám 0,085·písma (= 0,034·S) dovnútra, letter-spacing 0,08em, písmená opticky vycentrované na výšku verzálok (Jost cap height 0,7 em). Vo favicone sú písmená ako cesty z glyfov Jost.
 - **Tokeny** v `src/styles/tokens.css` (zhodné s premennými vo Figme). V CSS **vždy používaj tokeny**, nikdy pevné farby či medzery:
   - pozadie `#FAF7EC`, jemné pozadie `#F1ECDA`, čiary `#E6E0CC`
   - hlavná zelená `#123B16`, hover `#2C5E31`, sekundárny text `#5E7A60`, text `#1E2A1F`
@@ -35,10 +36,10 @@ Komunikuj s Adamom **po slovensky**. Commit správy píš po slovensky.
 - Fotky majú teplý matný „filmový“ vzhľad; svadby svetlé a vzdušné, stužkové tmavšie a náladové. Web má fotky nechať vyniknúť, nič neprekrikovať.
 
 ## Stav
-- Hotové: všetky stránky, responzivita, filter portfólia, lightbox, formulár s kontrolou polí, 404, kontakty, server pre formulár.
+- Hotové: všetky stránky, responzivita, filter portfólia, lightbox, formulár s kontrolou polí, 404, kontakty, server pre formulár, fotka autora.
 - **TODO** (v kóde `TODO` / „doplniť“ / `XXX`):
   - ceny, lehoty, záloha, fakturačné údaje (`sk.js` → `offer`)
-  - Adamova fotka na „O mne“ (`site.aboutPhoto`)
+  - Adamova fotka (`adam-800/1600.jpg`) je zatiaľ len 720 × 720 px – vymeniť za väčší export
   - galérie „Nika & Patrik“ a „Stužková 2025“ – názvy, súhlasy, miesto, príbehy (zatiaľ zástupné)
   - fotky zo študentských akcií (`categoryCovers.studentske` zatiaľ zo stužkovej)
   - referencie (`sk.js` → `home.testimonials`, prázdny zoznam = sekcia sa skryje)
