@@ -1,11 +1,10 @@
 <script setup>
-// Hlavička zo smeru C: monogram AL + wordmark, menu v strede, tlačidlo „Napíš mi“ vpravo.
-// Na mobile: monogram + wordmark a celoobrazovkové menu.
+// Hlavička: textové logo „Adam Lukac Photo“ vľavo, menu s aktívnou položkou ako krémová „pilulka“ vpravo.
+// Na mobile: logo vľavo, burger vpravo a celoobrazovkové menu.
 import { ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from '../i18n'
 import { useLocalePath } from '../composables/useLocalePath'
-import BaseButton from './BaseButton.vue'
 
 const { t } = useI18n()
 const lp = useLocalePath()
@@ -24,7 +23,6 @@ watch(open, (v) => document.documentElement.classList.toggle('menu-open', v))
   <header class="header">
     <div class="container header__inner">
       <RouterLink :to="lp('home')" class="brand" :aria-label="t('meta.siteName')">
-        <span class="brand__mono" aria-hidden="true">AL</span>
         <span class="brand__word">Adam Lukac Photo</span>
       </RouterLink>
 
@@ -38,8 +36,6 @@ watch(open, (v) => document.documentElement.classList.toggle('menu-open', v))
           :aria-current="isActive(p) ? 'page' : undefined"
         >{{ t(`nav.${p}`) }}</RouterLink>
       </nav>
-
-      <BaseButton class="header__cta" :to="lp('contact')">{{ t('nav.cta') }}</BaseButton>
 
       <button
         class="burger"
@@ -58,7 +54,6 @@ watch(open, (v) => document.documentElement.classList.toggle('menu-open', v))
         <RouterLink v-for="p in items" :key="p" :to="lp(p)" class="mobile-menu__link" :class="{ 'is-active': isActive(p) }">
           {{ t(`nav.${p}`) }}
         </RouterLink>
-        <BaseButton :to="lp('contact')" block>{{ t('nav.cta') }}</BaseButton>
       </nav>
     </div>
   </header>
@@ -74,14 +69,9 @@ watch(open, (v) => document.documentElement.classList.toggle('menu-open', v))
 .header__inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); height: var(--header-h); }
 
 .brand { display: inline-flex; align-items: center; gap: var(--space-md); text-decoration: none; color: var(--color-text-brand); }
-.brand__mono {
-  display: grid; place-items: center; width: 32px; height: 32px;
-  border: 1px solid var(--color-border-strong);
-  font-weight: 500; font-size: 11px; letter-spacing: 0.08em;
-}
 .brand__word { text-transform: uppercase; letter-spacing: 0.2em; font-size: 13px; }
 
-.nav, .header__cta { display: none; }
+.nav { display: none; }
 
 .nav__link {
   font-weight: 500; font-size: var(--text-label); letter-spacing: 0.14em; text-transform: uppercase;
@@ -111,13 +101,10 @@ watch(open, (v) => document.documentElement.classList.toggle('menu-open', v))
   padding-block: var(--space-md); border-bottom: 1px solid var(--color-border-default);
 }
 .mobile-menu__link.is-active { color: var(--color-text-accent); }
-.mobile-menu__nav :deep(.btn) { margin-top: var(--space-xl); }
 
 @media (min-width: 900px) {
-  .brand__mono { width: 40px; height: 40px; font-size: 13px; }
   .brand__word { font-size: 16px; }
   .nav { display: flex; gap: var(--space-xs); }
-  .header__cta { display: inline-flex; }
   .burger, .mobile-menu { display: none !important; }
 }
 </style>
