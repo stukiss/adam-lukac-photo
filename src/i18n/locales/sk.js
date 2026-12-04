@@ -32,7 +32,7 @@ export default {
     about: 'O mne',
     offer: 'Ponuka',
     contact: 'Kontakt',
-    cta: 'Napíš mi',
+    cta: 'Napíšte mi',
     openMenu: 'Otvoriť menu',
     closeMenu: 'Zavrieť menu',
     skip: 'Preskočiť na obsah',
@@ -46,7 +46,8 @@ export default {
   },
 
   common: {
-    writeMe: 'Napíš mi',
+    writeMe: 'Napíšte mi',
+    learnMore: 'Zistite viac',
     seePortfolio: 'Pozri portfólio',
     seeOffer: 'Pozri ponuku',
     seeGallery: 'Pozri galériu',
@@ -67,10 +68,11 @@ export default {
   },
 
   home: {
-    eyebrow: 'Reportážna fotografia',
-    title: 'Vy si užívate, ja zachytávam spomienky.',
-    lead: 'Svadby, stužkové a študentské akcie. Prirodzené momenty bez pózovania, zachytené nenápadne.',
-    heroAlt: 'Usmiata nevesta s kyticou počas gratulácií',
+    eyebrow: 'Reportážna fotografia · svadby, stužkové, akcie',
+    // Motto v úvode; \n = zalomenie riadku (podľa Figmy na všetkých veľkostiach).
+    title: 'Vy si užívate,\nja zachytávam\nspomienky.',
+    // Citát pod úvodom; \n = zalomenie riadku na desktope (na mobile sa zalamuje prirodzene).
+    quote: '„Najkrajšie momenty sa nedajú zopakovať.\nDajú sa len zachytiť.“',
     categoriesTitle: 'Čo fotím',
     stepsTitle: 'Ako to prebieha',
     steps: [
