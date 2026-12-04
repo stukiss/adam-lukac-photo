@@ -34,8 +34,17 @@ export const categoryCovers = {
   studentske: 'stuzkova-07', // TODO: nahradiť fotkou zo študentskej akcie
 }
 
-/** Fotka v úvode domovskej stránky. */
-export const heroPhoto = 'svadba-04'
+/**
+ * Mriežka štvorcových fotiek na pozadí úvodu domovskej stránky (poradie podľa Figmy).
+ * Ak je dlaždíc viac ako fotiek, opakujú sa od začiatku. Svadby a stužkové sa striedajú
+ * a čiernobiela svadba-10 nesmie stáť vedľa ďalšej čiernobielej fotky.
+ */
+export const landingGrid = [
+  'svadba-04', 'stuzkova-07', 'svadba-02', 'stuzkova-03', 'svadba-10', 'stuzkova-01',
+  'stuzkova-05', 'svadba-06', 'stuzkova-09', 'svadba-08', 'stuzkova-02', 'svadba-05',
+  'svadba-03', 'stuzkova-06', 'svadba-09', 'stuzkova-10', 'svadba-07', 'stuzkova-04',
+  'stuzkova-08', 'svadba-01',
+]
 
 export const galleries = [
   {

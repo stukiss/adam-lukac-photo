@@ -1,8 +1,9 @@
 <script setup>
+import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from '../i18n'
-import { useLocalePath } from '../composables/useLocalePath'
-import { categories, categoryCovers, heroPhoto } from '../data/galleries'
-import AppPhoto from '../components/AppPhoto.vue'
+import { useLocalePath, photoUrl } from '../composables/useLocalePath'
+import { setHeaderOverlay } from '../composables/useHeaderOverlay'
+import { categories, categoryCovers, landingGrid } from '../data/galleries'
 import AboutPhoto from '../components/AboutPhoto.vue'
 import BaseButton from '../components/BaseButton.vue'
 import CategoryCard from '../components/CategoryCard.vue'
@@ -10,24 +11,99 @@ import CtaBlock from '../components/CtaBlock.vue'
 
 const { t, c } = useI18n()
 const lp = useLocalePath()
+
+const colsFor = (w) => (w >= 1600 ? 8 : w >= 900 ? 6 : w >= 600 ? 4 : 3)
+const sizes = '(min-width: 1600px) 12.5vw, (min-width: 900px) 16.67vw, (min-width: 600px) 25vw, 33.34vw'
+
+const landing = ref(null)
+const quote = ref(null)
+const size = ref({
+  w: typeof window === 'undefined' ? 1440 : window.innerWidth,
+  h: typeof window === 'undefined' ? 900 : window.innerHeight,
+})
+
+const cols = computed(() => colsFor(size.value.w))
+const tiles = computed(() => {
+  const rows = Math.ceil(size.value.h / (size.value.w / cols.value))
+  return Array.from({ length: cols.value * rows }, (_, i) => ({
+    name: landingGrid[i % landingGrid.length],
+    row: Math.floor(i / cols.value),
+  }))
+})
+
+const quoteParts = computed(() => t('home.quote').split('\n'))
+
+function scrollToQuote(e) {
+  e.preventDefault()
+  const el = quote.value
+  if (!el) return
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' })
+  el.focus({ preventScroll: true })
+}
+
+let ro = null
+function updateOverlay() {
+  const header = document.querySelector('.header')
+  const bottom = landing.value?.getBoundingClientRect().bottom ?? 0
+  setHeaderOverlay(bottom > (header?.offsetHeight ?? 0))
+}
+
+onMounted(() => {
+  ro = new ResizeObserver(() => {
+    if (!landing.value) return
+    size.value = { w: landing.value.offsetWidth, h: landing.value.offsetHeight }
+    updateOverlay()
+  })
+  ro.observe(landing.value)
+  window.addEventListener('scroll', updateOverlay, { passive: true })
+  window.addEventListener('resize', updateOverlay)
+  nextTick(updateOverlay)
+})
+
+onBeforeUnmount(() => {
+  ro?.disconnect()
+  window.removeEventListener('scroll', updateOverlay)
+  window.removeEventListener('resize', updateOverlay)
+  setHeaderOverlay(false)
+})
 </script>
 
 <template>
-  <!-- Úvod -->
-  <section class="container hero">
-    <div class="hero__text">
-      <div class="accent-line" />
-      <p class="eyebrow">{{ t('home.eyebrow') }}</p>
-      <h1 class="display">{{ t('home.title') }}</h1>
-      <p class="lead">{{ t('home.lead') }}</p>
-      <div class="hero__actions">
-        <BaseButton :to="lp('contact')">{{ t('common.writeMe') }}</BaseButton>
-        <BaseButton variant="secondary" :to="lp('portfolio')">{{ t('common.seePortfolio') }}</BaseButton>
+  <!-- Úvod: fotomriežka s mottom -->
+  <section ref="landing" class="landing">
+    <div class="landing__grid" aria-hidden="true">
+      <div v-for="(tile, i) in tiles" :key="i" class="landing__tile">
+        <img
+          :src="photoUrl(tile.name, 800)"
+          :srcset="`${photoUrl(tile.name, 800)} 800w`"
+          :sizes="sizes"
+          alt=""
+          :loading="tile.row < 2 ? 'eager' : 'lazy'"
+          :fetchpriority="tile.row === 0 ? 'high' : undefined"
+          decoding="async"
+        />
       </div>
     </div>
-    <div class="hero__media">
-      <AppPhoto :name="heroPhoto" :alt="t('home.heroAlt')" ratio="560/680" eager sizes="(min-width: 900px) 45vw, 100vw" />
+    <div class="landing__shade" />
+    <div class="landing__content">
+      <p class="eyebrow landing__eyebrow">{{ t('home.eyebrow') }}</p>
+      <h1 class="landing__title">{{ t('home.title') }}</h1>
+      <div class="landing__actions">
+        <BaseButton variant="primary-light" :to="lp('contact')">{{ t('common.writeMe') }}</BaseButton>
+        <BaseButton variant="secondary-light" href="#citat" @click="scrollToQuote">{{ t('common.learnMore') }}</BaseButton>
+      </div>
     </div>
+  </section>
+
+  <!-- Citát -->
+  <section id="citat" ref="quote" tabindex="-1" class="container section quote">
+    <div class="accent-line" />
+    <p class="h2 quote__text">
+      <template v-for="(part, i) in quoteParts" :key="i">
+        <span class="quote__part">{{ part }}</span><template v-if="i < quoteParts.length - 1"> </template>
+      </template>
+    </p>
   </section>
 
   <!-- Čo fotím -->
@@ -84,9 +160,34 @@ const lp = useLocalePath()
 </template>
 
 <style scoped>
-.hero { display: flex; flex-direction: column-reverse; gap: var(--space-xl); padding-top: var(--space-lg); }
-.hero__text { display: flex; flex-direction: column; gap: var(--space-lg); }
-.hero__actions { display: flex; flex-direction: column; gap: var(--space-md); }
+.landing {
+  position: relative; overflow: hidden;
+  min-height: 100vh; min-height: 100svh;
+  background: var(--color-bg-brand);
+  display: flex; flex-direction: column; justify-content: center;
+}
+.landing__grid { --cols: 3; position: absolute; inset: 0; display: grid; grid-template-columns: repeat(var(--cols), 1fr); align-content: start; }
+.landing__tile { aspect-ratio: 1; overflow: hidden; }
+.landing__tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.landing__shade {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, transparent 45%, var(--color-overlay-vignette) 100%), var(--color-overlay-photo);
+}
+.landing__content {
+  position: relative; display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: calc(var(--header-h) + var(--space-lg)) var(--gutter);
+}
+.landing__eyebrow { color: var(--color-on-photo); opacity: .85; margin-bottom: var(--space-lg); }
+.landing__title {
+  color: var(--color-on-photo); font-weight: 400; line-height: 1;
+  font-size: var(--text-hero); max-width: 1100px; white-space: pre-line;
+}
+.landing__actions { display: flex; flex-direction: column; align-items: center; gap: var(--space-md); margin-top: var(--space-xl); }
+.landing__actions :deep(.btn) { width: 280px; }
+
+.quote { display: flex; flex-direction: column; align-items: center; gap: var(--space-lg); text-align: center; scroll-margin-top: calc(var(--header-h) + var(--section-gap)); outline: none; }
+.quote__text { color: var(--color-text-brand); max-width: 900px; }
+.quote__part { display: inline; }
 .section-head { display: flex; justify-content: space-between; align-items: center; gap: var(--space-md); margin-bottom: var(--space-xl); }
 .block-title { margin-bottom: var(--space-xl); }
 .grid-3 { display: grid; gap: var(--space-xl); }
@@ -98,14 +199,20 @@ const lp = useLocalePath()
 .quotes figure { margin: 0; max-width: 880px; display: grid; gap: var(--space-md); }
 .quotes blockquote { margin: 0; color: var(--color-text-brand); }
 
+@media (min-width: 600px) {
+  .landing__grid { --cols: 4; }
+  .landing__actions { flex-direction: row; }
+  .landing__actions :deep(.btn) { width: auto; }
+}
 @media (min-width: 900px) {
-  .hero { flex-direction: row; align-items: center; gap: var(--space-2xl); padding-top: var(--space-2xl); }
-  .hero__text { flex: 1; }
-  .hero__media { flex: 0 0 45%; }
-  .hero__actions { flex-direction: row; }
+  .landing__grid { --cols: 6; }
+  .quote__part { display: block; }
   .grid-3 { grid-template-columns: repeat(3, 1fr); }
   .steps { grid-template-columns: repeat(4, 1fr); gap: var(--space-xl); }
   .about { flex-direction: row; align-items: center; gap: var(--space-2xl); }
   .about__media { flex: 0 0 38%; }
+}
+@media (min-width: 1600px) {
+  .landing__grid { --cols: 8; }
 }
 </style>
