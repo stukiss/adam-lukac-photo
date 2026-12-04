@@ -27,6 +27,14 @@
   --color-border-strong: var(--brand-green-900);
   --color-accent-brass: var(--brand-brass-500);
 
+  /* Na fotkách (úvod domovskej stránky) */
+  --color-overlay-photo: rgb(18 23 18 / 0.52);     /* stmavenie mriežky */
+  --color-overlay-vignette: rgb(18 23 18 / 0.35);  /* tmavšie okraje */
+  --color-on-photo: var(--brand-cream-50);         /* text a obrysy na fotke */
+  --color-on-photo-hover: rgb(250 247 236 / 0.12); /* krémová 12 % výplň */
+  --color-action-light: var(--brand-cream-50);
+  --color-action-light-hover: var(--brand-cream-100);
+
   /* Medzery */
   --space-xs: 4px;
   --space-sm: 8px;
@@ -47,6 +55,7 @@
   --font-body: 'Jost', system-ui, sans-serif;
   --font-label: 'Jost', system-ui, sans-serif;
 
+  --text-hero: clamp(2.625rem, 1.186rem + 5.905vw, 6.5rem); /* 42 px (390) → 104 px (1440) – motto v úvode */
   --text-display: clamp(2.75rem, 1.6rem + 4vw, 4.5rem);   /* 44 → 72 px */
   --text-h1: clamp(2.25rem, 1.8rem + 1.6vw, 3rem);         /* 36 → 48 px */
   --text-h2: clamp(1.75rem, 1.6rem + 0.5vw, 2rem);         /* 28 → 32 px */
