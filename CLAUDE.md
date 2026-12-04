@@ -6,7 +6,7 @@ Komunikuj s Adamom **po slovensky**. Commit správy píš po slovensky.
 - Adam Lukac, reportážny fotograf: svadby, stužkové, študentské akcie, koncerty. Fotí nenápadne, v úzadí, prirodzené momenty bez pózovania.
 - Región: Prievidza, Žilina, celé Slovensko, aj Morava.
 - Sľub značky: **„Vy si užívate, ja zachytávam spomienky.“**
-- Tón textov: pokojný, nenápadný, mierne neformálny. Klientov oslovujeme v množnom čísle („vy“ – pár, trieda). Tlačidlá (CTA) sú „Napíš mi“; súvislé texty vykajú („Napíšte mi…“).
+- Tón textov: pokojný, nenápadný, mierne neformálny. Klientov oslovujeme v množnom čísle („vy“ – pár, trieda). Všetko vykáme, aj tlačidlá („Napíšte mi“, „Zistite viac“).
 - Okrem fotenia: doktorandské štúdium v oblasti multimédií, hudba, zvuková a svetelná technika. Technika Nikon, objektívy rôznych značiek (od širokouhlých po veľké zoomy), s bleskom aj bez.
 
 ## Technika
@@ -27,6 +27,7 @@ Komunikuj s Adamom **po slovensky**. Commit správy píš po slovensky.
 ## Dizajn (zdroj pravdy je Figma)
 - Figma file key **`xLML4hNeId2zgALkbrYfgF`**. Stránky „Finálny smer“, „Komponenty“ a za „=== WEB ===“ návrhy: Domov, Portfólio, Galéria (detail), O mne, Ponuka, Kontakt – desktop 1440 + mobil 390.
 - Zvolený smer: čisté rozloženie (A) + zaoblené tlačidlá a centrovaný CTA blok (B). Hlavička: vľavo len textové logo „Adam Lukac Photo“, menu vpravo s aktívnou položkou ako krémová „pilulka“, bez monogramu a bez tlačidla (ani v mobilnom menu).
+- Úvod domovskej stránky (Figma „Web · Domov“): fotomriežka štvorcov bez medzier na celú výšku okna (3/4/6/8 stĺpcov pri <600/600/900/1600 px, poradie `landingGrid` v galleries.js, opakuje sa), stmavenie + vinetácia, v strede nadtitulok, motto (`--text-hero`, zalomenia cez `\n` v sk.js) a tlačidlá `primary-light` / `secondary-light`. „Zistite viac“ posúva cez JS na `#citat` (nie cez hash – zmena fullPath by re-mountla stránku). Hlavička je na úvode fixed a priehľadná s krémovým textom (`useHeaderOverlay`), pod úvodom bežná; čiara pod hlavičkou nikde.
 - Monogram AL (favicon v `index.html`, zástupný blok v `AboutPhoto.vue`): štvorček so stranou S, Jost Regular 400, písmo 0,4·S, rám 0,085·písma (= 0,034·S) dovnútra, letter-spacing 0,08em, písmená opticky vycentrované na výšku verzálok (Jost cap height 0,7 em). Vo favicone sú písmená ako cesty z glyfov Jost.
 - **Tokeny** v `src/styles/tokens.css` (zhodné s premennými vo Figme). V CSS **vždy používaj tokeny**, nikdy pevné farby či medzery:
   - pozadie `#FAF7EC`, jemné pozadie `#F1ECDA`, čiary `#E6E0CC`
